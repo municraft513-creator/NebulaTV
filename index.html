@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEBULA TV</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Arial,sans-serif;
+
+    color:white;
+
+    background-image:url("fondo-nebula.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.35);
+    z-index:-1;
+}
+
+/* TELEVISOR */
+
+.tv{
+
+    width:950px;
+    max-width:95vw;
+
+    background:
+    linear-gradient(
+    145deg,
+    #70503f,
+    #4e342e);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.8);
+
+    position:relative;
+}
+
+/* MARCO */
+
+.screen-frame{
+
+    background:#090909;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    box-shadow:
+    inset 0 0 25px rgba(255,255,255,.04),
+    inset 0 0 60px rgba(0,0,0,.9);
+}
+
+/* PANTALLA */
+
+.screen{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:35px;
+
+    aspect-ratio:4/3;
+
+    background:black;
+}
+
+.screen video{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    pointer-events:none;
+}
+
+/* CRT */
+
+.screen::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+    transparent 0px,
+    rgba(255,255,255,.025) 2px,
+    transparent 4px
+    );
+
+    z-index:2;
+}
+
+.screen::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(
+    circle,
+    transparent 55%,
+    rgba(0,0,0,.45)
+    );
+
+    z-index:3;
+}
+
+/* REFLEJO */
+
+.glass{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    120deg,
+    rgba(255,255,255,.18),
+    transparent 20%,
+    transparent 70%,
+    rgba(255,255,255,.08)
+    );
+
+    z-index:4;
+
+    pointer-events:none;
+}
+
+/* LOGO */
+
+.brand{
+
+    text-align:center;
+
+    margin-top:18px;
+
+    color:#e9c89b;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    letter-spacing:5px;
+}
+
+/* PERILLA */
+
+.volume-panel{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-top:20px;
+}
+
+.knob{
+
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+    circle at top,
+    #b0b0b0,
+    #555
+    );
+
+    border:4px solid #222;
+
+    position:relative;
+
+    cursor:pointer;
+}
+
+.knob::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:8px;
+    left:50%;
+
+    width:5px;
+    height:20px;
+
+    background:white;
+
+    transform:translateX(-50%);
+
+    border-radius:5px;
+}
+
+.volume-text{
+
+    color:#e9c89b;
+
+    font-weight:bold;
+}
+
+/* PANEL INFO */
+
+.info{
+
+    width:950px;
+    max-width:95vw;
+
+    margin-top:20px;
+
+    background:
+    rgba(0,0,0,.45);
+
+    backdrop-filter:blur(8px);
+
+    border-radius:15px;
+
+    padding:20px;
+}
+
+.live{
+
+    color:#ff5555;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+}
+
+.program{
+
+    line-height:2;
+}
+
+.footer{
+
+    margin-top:15px;
+
+    opacity:.75;
+
+    font-size:14px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="tv">
+
+    <div class="screen-frame">
+
+        <div class="screen">
+
+            <video
+            id="tvVideo"
+            autoplay
+            muted
+            loop>
+
+                <source
+                src="https://www.w3schools.com/html/mov_bbb.mp4"
+                type="video/mp4">
+
+            </video>
+
+            <div class="glass"></div>
+
+        </div>
+
+    </div>
+
+    <div class="brand">
+        NEBULA TV
+    </div>
+
+    <div class="volume-panel">
+
+        <div
+        class="knob"
+        id="knob">
+        </div>
+
+        <div
+        class="volume-text"
+        id="volumeText">
+        🔊 50%
+        </div>
+
+    </div>
+
+</div>
+
+<div class="info">
+
+    <div class="live">
+        🔴 EN VIVO
+    </div>
+
+    <div class="program">
+
+        <p><b>Ahora:</b> Puerto Papel - Episodio 3</p>
+
+        <p><b>Termina:</b> 18:22</p>
+
+        <p><b>Siguiente:</b> Historias de la Comunidad</p>
+
+    </div>
+
+    <div class="footer">
+        Canal comunitario experimental • NEBULA TV
+    </div>
+
+</div>
+
+<script>
+
+const video = document.getElementById("tvVideo");
+const knob = document.getElementById("knob");
+const volumeText = document.getElementById("volumeText");
+
+let volume = 0.5;
+let rotation = 135;
+
+video.muted = false;
+video.volume = volume;
+
+function updateKnob(){
+
+    knob.style.transform =
+    `rotate(${rotation}deg)`;
+
+    volumeText.textContent =
+    "🔊 " + Math.round(volume * 100) + "%";
+
+    video.volume = volume;
+}
+
+knob.addEventListener("click", () => {
+
+    volume += 0.1;
+
+    if(volume > 1){
+        volume = 0;
+    }
+
+    rotation =
+    135 + (volume * 270);
+
+    updateKnob();
+
+});
+
+updateKnob();
+
+</script>
+
+</body>
+</html>
